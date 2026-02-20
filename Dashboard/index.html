@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MEGHADUT | Team AeroFyta | Inceptrix 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* ========== COLOR SYSTEM ==========
+  Primary Pink:   #FC6C85
+  Primary Green:  #89F363
+  Charcoal:       #4A4A4A
+  Mint:           #ADEBB3
+========== */
+
+/* ===== DARK THEME (default) ===== */
+[data-theme="dark"] {
+  --pink: #FC6C85;
+  --green: #89F363;
+  --charcoal: #4A4A4A;
+  --mint: #ADEBB3;
+  --pink-dim: #d4556e;
+  --green-dim: #6cc94a;
+
+  --bg-body: #0a0a0f;
+  --bg-surface: #111118;
+  --bg-elevated: #1a1a24;
+
+  --glass-bg: rgba(26, 26, 36, 0.65);
+  --glass-border: rgba(173, 235, 179, 0.12);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --glass-hover-border: rgba(173, 235, 179, 0.25);
+  --glass-hover-shadow: 0 8px 40px rgba(137, 243, 99, 0.08);
+
+  --glass-sm-bg: rgba(26, 26, 36, 0.45);
+  --glass-sm-border: rgba(173, 235, 179, 0.08);
+
+  --text-primary: #f0f0f5;
+  --text-secondary: #ADEBB3;
+  --text-muted: #7a7a8e;
+  --text-heading: #ffffff;
+
+  --success: #89F363;
+  --warning: #fbbf24;
+  --danger: #FC6C85;
+
+  --glow-pink: 0 0 20px rgba(252, 108, 133, 0.35);
+  --glow-green: 0 0 20px rgba(137, 243, 99, 0.3), 0 0 40px rgba(137, 243, 99, 0.1);
+
+  --grid-color: rgba(137, 243, 99, 0.04);
+  --orb1: #FC6C85;
+  --orb2: #89F363;
+  --orb3: #ADEBB3;
+
+  --nav-bg: rgba(10, 10, 15, 0.88);
+  --stat-value: #ffffff;
+  --badge-bg: rgba(137, 243, 99, 0.1);
+  --badge-border: rgba(173, 235, 179, 0.2);
+  --badge-text: var(--mint);
+
+  --inner-bg: rgba(74, 74, 74, 0.12);
+  --inner-border: rgba(173, 235, 179, 0.08);
+  --inner-hover-bg: rgba(74, 74, 74, 0.2);
+
+  --scrollbar-thumb: #4A4A4A;
+  --scrollbar-hover: #89F363;
+
+  --table-hover: rgba(137, 243, 99, 0.04);
+  --table-border: rgba(173, 235, 179, 0.08);
+
+  --wavelet-bg: rgba(0, 0, 0, 0.4);
+  --map-border: rgba(173, 235, 179, 0.1);
+
+  --innovation-num: rgba(137, 243, 99, 0.08);
+  --arch-sensor-bg: linear-gradient(135deg, rgba(137,243,99,0.15), rgba(137,243,99,0.04));
+  --arch-process-bg: linear-gradient(135deg, rgba(173,235,179,0.12), rgba(173,235,179,0.03));
+  --arch-alert-bg: linear-gradient(135deg, rgba(252,108,133,0.15), rgba(252,108,133,0.04));
+  --arch-icon-border: rgba(173, 235, 179, 0.15);
+  --arch-arrow: #4A4A4A;
+
+  --footer-border: rgba(173, 235, 179, 0.06);
+  --footer-copy: rgba(122, 122, 142, 0.5);
+}
+
+/* ===== LIGHT THEME ===== */
+[data-theme="light"] {
+  --pink: #e0556e;
+  --green: #3da626;
+  --charcoal: #4A4A4A;
+  --mint: #3da626;
+  --pink-dim: #c44a60;
+  --green-dim: #2e8a1a;
+
+  --bg-body: #f5f7fa;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f0f2f5;
+
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(74, 74, 74, 0.1);
+  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --glass-hover-border: rgba(74, 74, 74, 0.18);
+  --glass-hover-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+
+  --glass-sm-bg: rgba(255, 255, 255, 0.6);
+  --glass-sm-border: rgba(74, 74, 74, 0.08);
+
+  --text-primary: #1a1a2e;
+  --text-secondary: #3da626;
+  --text-muted: #6b7280;
+  --text-heading: #111118;
+
+  --success: #3da626;
+  --warning: #d97706;
+  --danger: #e0556e;
+
+  --glow-pink: 0 0 12px rgba(224, 85, 110, 0.15);
+  --glow-green: 0 0 12px rgba(61, 166, 38, 0.12), 0 0 24px rgba(61, 166, 38, 0.05);
+
+  --grid-color: rgba(74, 74, 74, 0.04);
+  --orb1: rgba(252, 108, 133, 0.3);
+  --orb2: rgba(137, 243, 99, 0.25);
+  --orb3: rgba(173, 235, 179, 0.3);
+
+  --nav-bg: rgba(255, 255, 255, 0.92);
+  --stat-value: #1a1a2e;
+  --badge-bg: rgba(61, 166, 38, 0.08);
+  --badge-border: rgba(61, 166, 38, 0.18);
+  --badge-text: #3da626;
+
+  --inner-bg: rgba(74, 74, 74, 0.04);
+  --inner-border: rgba(74, 74, 74, 0.06);
+  --inner-hover-bg: rgba(74, 74, 74, 0.08);
+
+  --scrollbar-thumb: #d1d5db;
+  --scrollbar-hover: #3da626;
+
+  --table-hover: rgba(61, 166, 38, 0.03);
+  --table-border: rgba(74, 74, 74, 0.06);
+
+  --wavelet-bg: rgba(0, 0, 0, 0.05);
+  --map-border: rgba(74, 74, 74, 0.1);
+
+  --innovation-num: rgba(61, 166, 38, 0.06);
+  --arch-sensor-bg: linear-gradient(135deg, rgba(61,166,38,0.1), rgba(61,166,38,0.03));
+  --arch-process-bg: linear-gradient(135deg, rgba(173,235,179,0.15), rgba(173,235,179,0.05));
+  --arch-alert-bg: linear-gradient(135deg, rgba(224,85,110,0.1), rgba(224,85,110,0.03));
+  --arch-icon-border: rgba(74, 74, 74, 0.12);
+  --arch-arrow: #9ca3af;
+
+  --footer-border: rgba(74, 74, 74, 0.08);
+  --footer-copy: rgba(107, 114, 128, 0.5);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.4s ease, color 0.4s ease;
+}
+
+/* ===== ANIMATED BG ===== */
+.bg-grid {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(var(--grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-color) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridScroll 20s linear infinite;
+}
+@keyframes gridScroll { 0%{transform:translateY(0)} 100%{transform:translateY(60px)} }
+
+.bg-orbs { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bg-orbs .orb { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.22; animation: orbFloat 15s ease-in-out infinite alternate; transition: background 0.4s ease; }
+
+.bg-glow {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background: radial-gradient(700px circle at 50% 50%, rgba(137,243,99,0.07), rgba(252,108,133,0.04) 45%, transparent 70%);
+  transition: opacity 0.6s ease;
+}
+[data-theme="light"] .bg-glow {
+  background: radial-gradient(700px circle at 50% 50%, rgba(61,166,38,0.20), rgba(224,85,110,0.13) 45%, transparent 70%);
+}
+.bg-orbs .orb:nth-child(1) { width: 500px; height: 500px; background: var(--orb1); top: -10%; left: -5%; animation-duration: 18s; }
+.bg-orbs .orb:nth-child(2) { width: 400px; height: 400px; background: var(--orb2); top: 40%; right: -10%; animation-duration: 22s; animation-delay: 3s; }
+.bg-orbs .orb:nth-child(3) { width: 350px; height: 350px; background: var(--orb3); bottom: -5%; left: 30%; animation-duration: 20s; animation-delay: 6s; }
+@keyframes orbFloat { 0%{transform:translate(0,0) scale(1)} 50%{transform:translate(40px,-30px) scale(1.1)} 100%{transform:translate(-20px,20px) scale(.95)} }
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--scrollbar-hover); }
+
+/* ===== LAYOUT ===== */
+.main-container { position: relative; z-index: 1; max-width: 1440px; margin: 0 auto; padding: 20px; }
+
+/* ===== GLASS ===== */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow: var(--glass-shadow);
+  transition: all 0.3s ease;
+}
+.glass:hover {
+  border-color: var(--glass-hover-border);
+  box-shadow: var(--glass-hover-shadow);
+}
+.glass-sm {
+  background: var(--glass-sm-bg);
+  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-sm-border);
+  border-radius: 14px;
+  transition: all 0.3s ease;
+}
+
+/* ===== THEME TOGGLE ===== */
+.theme-toggle {
+  width: 48px; height: 26px;
+  background: var(--inner-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  cursor: pointer;
+  position: relative;
+  display: flex; align-items: center;
+  padding: 0 3px;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+.theme-toggle:hover { border-color: var(--mint); }
+.theme-toggle .toggle-knob {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  background: var(--green);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: #fff;
+  transition: transform 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55), background 0.3s ease;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+[data-theme="light"] .theme-toggle .toggle-knob { transform: translateX(22px); background: var(--pink); }
+[data-theme="dark"] .theme-toggle .toggle-knob { transform: translateX(0); }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 28px; margin-bottom: 24px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+.navbar-brand { display: flex; align-items: center; gap: 14px; }
+.navbar-logo {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--glow-green);
+  overflow: hidden;
+}
+.navbar-logo img { width: 100%; height: 100%; object-fit: contain; }
+.navbar-title {
+  font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 700; letter-spacing: 2px;
+  background: linear-gradient(90deg, var(--green), var(--pink));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.navbar-subtitle { font-size: 11px; color: var(--text-muted); letter-spacing: 1px; }
+.nav-links { display: flex; gap: 6px; list-style: none; }
+.nav-links a {
+  text-decoration: none; color: var(--text-muted);
+  font-size: 13px; font-weight: 500; padding: 8px 16px; border-radius: 10px;
+  transition: all 0.3s ease; letter-spacing: 0.5px;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--green); background: rgba(137, 243, 99, 0.08); }
+[data-theme="light"] .nav-links a:hover, [data-theme="light"] .nav-links a.active { color: var(--green); background: rgba(61,166,38,0.06); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.nav-status { display: flex; align-items: center; gap: 8px; font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--success); }
+.nav-status .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(137,243,99,0.5)} 50%{opacity:0.7;box-shadow:0 0 0 6px rgba(137,243,99,0)} }
+
+/* ===== HERO ===== */
+.hero { text-align: center; padding: 60px 20px 40px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px; border-radius: 30px;
+  background: var(--badge-bg); border: 1px solid var(--badge-border);
+  font-size: 12px; font-weight: 600; color: var(--badge-text); letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 24px; animation: fadeInUp 0.8s ease;
+}
+.hero h1 {
+  font-family: 'Orbitron', sans-serif; font-size: clamp(36px, 6vw, 72px); font-weight: 900;
+  letter-spacing: 4px; line-height: 1.1; margin-bottom: 8px; animation: fadeInUp 0.8s ease 0.1s both;
+}
+.hero h1 .gradient-text {
+  background: linear-gradient(135deg, var(--text-heading) 0%, var(--green) 50%, var(--pink) 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.hero .tagline {
+  font-size: clamp(14px, 2vw, 20px); color: var(--text-muted); max-width: 700px; margin: 16px auto 0;
+  font-weight: 300; line-height: 1.6; animation: fadeInUp 0.8s ease 0.2s both;
+}
+.hero .tagline strong { color: var(--green); font-weight: 600; }
+.hero-version {
+  font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--pink); letter-spacing: 1px;
+  animation: fadeInUp 0.8s ease 0.15s both;
+}
+@keyframes fadeInUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+
+/* ===== STATS BAR ===== */
+.stats-bar { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 0 0 32px; animation: fadeInUp 0.8s ease 0.3s both; }
+.stat-card { padding: 22px; text-align: center; position: relative; overflow: hidden; }
+.stat-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; background:linear-gradient(90deg,transparent,var(--green),transparent); opacity:0; transition:opacity 0.3s ease; }
+.stat-card:hover::before { opacity: 1; }
+.stat-value { font-family: 'Orbitron', sans-serif; font-size: 28px; font-weight: 800; color: var(--stat-value); line-height: 1; }
+.stat-value .unit { font-size: 14px; font-weight: 400; color: var(--green); margin-left: 2px; }
+.stat-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 8px; }
+.stat-card.highlight .stat-value { color: var(--pink); }
+
+/* ===== SECTION HEADERS ===== */
+.section-header { display: flex; align-items: center; gap: 14px; margin-bottom: 24px; }
+.section-icon {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--charcoal), rgba(74,74,74,0.6));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; color: var(--green); box-shadow: var(--glow-green); flex-shrink: 0;
+}
+[data-theme="light"] .section-icon { background: linear-gradient(135deg, var(--green), #6cc94a); color: #fff; }
+.section-title { font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 700; letter-spacing: 1.5px; color: var(--text-heading); }
+.section-subtitle { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+
+/* ===== DASHBOARD GRID ===== */
+.dashboard-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: auto auto auto; gap: 16px; margin-bottom: 32px; }
+.dashboard-grid .panel { padding: 24px; }
+.panel-label { font-family:'Orbitron',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; color:var(--text-muted); margin-bottom:14px; }
+
+/* Network Status */
+.panel-network { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; padding: 16px 24px !important; }
+.network-left { display: flex; align-items: center; gap: 12px; }
+.network-indicator { width: 12px; height: 12px; border-radius: 50%; background: var(--success); animation: pulse 2s ease-in-out infinite; }
+.network-indicator.warning { background: var(--warning); }
+.network-indicator.danger { background: var(--danger); }
+.network-label { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; color: var(--success); }
+.network-meta { display: flex; gap: 24px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-muted); }
+.network-meta span { display: flex; align-items: center; gap: 6px; }
+.network-meta .val { color: var(--green); font-weight: 600; }
+.network-time { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: var(--green); letter-spacing: 1px; }
+
+/* Alert Status */
+.panel-alert { grid-column: 1 / 2; grid-row: 2 / 3; }
+.alert-status-box {
+  text-align: center; padding: 28px 20px; border-radius: 14px;
+  background: var(--inner-bg); border: 1px solid var(--inner-border);
+  margin-bottom: 16px; transition: all 0.5s ease;
+}
+.alert-status-box.idle { border-color: rgba(137, 243, 99, 0.25); }
+.alert-status-box.watch { border-color: rgba(251, 191, 36, 0.4); background: rgba(251, 191, 36, 0.06); animation: watchPulse 3s ease-in-out infinite; }
+.alert-status-box.warning { border-color: rgba(252, 108, 133, 0.5); background: rgba(252, 108, 133, 0.08); animation: warningPulse 1.5s ease-in-out infinite; }
+@keyframes watchPulse { 0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0)} 50%{box-shadow:0 0 20px 4px rgba(251,191,36,0.12)} }
+@keyframes warningPulse { 0%,100%{box-shadow:0 0 0 0 rgba(252,108,133,0)} 50%{box-shadow:0 0 30px 6px rgba(252,108,133,0.15)} }
+.alert-icon { font-size: 36px; margin-bottom: 8px; }
+.alert-label { font-family: 'Orbitron', sans-serif; font-size: 22px; font-weight: 800; letter-spacing: 3px; margin-bottom: 4px; }
+.alert-label.idle { color: var(--success); }
+.alert-label.watch { color: var(--warning); }
+.alert-label.warning { color: var(--danger); }
+.alert-detail { font-size: 12px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+.alert-meta { display: flex; flex-direction: column; gap: 8px; }
+.alert-meta-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: 8px; background: var(--inner-bg); font-size: 12px; }
+.alert-meta-row .label { color: var(--text-muted); }
+.alert-meta-row .value { color: var(--green); font-family: 'JetBrains Mono', monospace; font-weight: 600; }
+.btn-simulate {
+  width: 100%; margin-top: 16px; padding: 14px;
+  border: 1px solid var(--pink); border-radius: 12px;
+  background: rgba(252, 108, 133, 0.08); color: var(--pink);
+  font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 2px;
+  cursor: pointer; transition: all 0.3s ease; text-transform: uppercase;
+}
+.btn-simulate:hover { background: rgba(252, 108, 133, 0.16); box-shadow: var(--glow-pink); transform: translateY(-2px); }
+
+/* DSD Histogram */
+.panel-dsd { grid-column: 2 / 3; grid-row: 2 / 3; }
+.dsd-bar-group { display: flex; flex-direction: column; gap: 14px; margin-top: 8px; }
+.dsd-bar { display: flex; align-items: center; gap: 10px; }
+.dsd-bar .bar-label { width: 70px; font-size: 11px; color: var(--text-muted); text-align: right; font-family: 'JetBrains Mono', monospace; flex-shrink: 0; }
+.dsd-bar .bar-track { flex: 1; height: 28px; background: var(--inner-bg); border-radius: 6px; overflow: hidden; position: relative; }
+.dsd-bar .bar-fill { height: 100%; border-radius: 6px; transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1); position: relative; }
+.dsd-bar .bar-fill::after { content:''; position:absolute; right:0; top:0; bottom:0; width:30px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12)); border-radius:0 6px 6px 0; }
+.dsd-bar .bar-fill.b0 { background: linear-gradient(90deg, var(--charcoal), #6b6b6b); }
+.dsd-bar .bar-fill.b1 { background: linear-gradient(90deg, var(--mint), #c5f5c9); }
+.dsd-bar .bar-fill.b2 { background: linear-gradient(90deg, var(--green), #a8f58a); }
+.dsd-bar .bar-fill.b3 { background: linear-gradient(90deg, var(--pink), #ff9aac); }
+.dsd-bar .bar-pct { width: 44px; font-size: 13px; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--text-primary); flex-shrink: 0; }
+.dsd-indicator { margin-top: 16px; padding: 10px 14px; border-radius: 10px; font-size: 12px; font-family: 'JetBrains Mono', monospace; text-align: center; transition: all 0.5s ease; }
+.dsd-indicator.safe { background: rgba(137, 243, 99, 0.08); border: 1px solid rgba(137, 243, 99, 0.2); color: var(--success); }
+.dsd-indicator.cloudburst { background: rgba(252, 108, 133, 0.1); border: 1px solid rgba(252, 108, 133, 0.25); color: var(--danger); animation: warningPulse 2s ease-in-out infinite; }
+
+/* Map */
+.panel-map { grid-column: 3 / 4; grid-row: 2 / 4; }
+#map-container { width: 100%; height: 350px; border-radius: 12px; overflow: hidden; margin-top: 8px; border: 1px solid var(--map-border); }
+.map-legend { display: flex; gap: 16px; margin-top: 12px; flex-wrap: wrap; }
+.map-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--text-muted); }
+.map-legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+.flood-countdown { margin-top: 14px; padding: 12px 16px; border-radius: 10px; background: rgba(252, 108, 133, 0.06); border: 1px solid rgba(252, 108, 133, 0.15); text-align: center; display: none; }
+.flood-countdown.active { display: block; animation: warningPulse 2s ease-in-out infinite; }
+.flood-countdown .timer { font-family: 'Orbitron', sans-serif; font-size: 24px; font-weight: 800; color: var(--danger); }
+.flood-countdown .timer-label { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+
+/* Node Status */
+.panel-nodes { grid-column: 1 / 2; grid-row: 3 / 4; }
+.node-list { display: flex; flex-direction: column; gap: 10px; }
+.node-item { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 10px; background: var(--inner-bg); border: 1px solid var(--inner-border); transition: all 0.3s ease; }
+.node-item:hover { border-color: var(--glass-hover-border); background: var(--inner-hover-bg); }
+.node-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.node-dot.green { background: var(--success); box-shadow: 0 0 8px rgba(137,243,99,0.4); }
+.node-dot.yellow { background: var(--warning); box-shadow: 0 0 8px rgba(251,191,36,0.4); }
+.node-dot.red { background: var(--danger); box-shadow: 0 0 8px rgba(252,108,133,0.4); animation: pulse 1.5s infinite; }
+.node-info { flex: 1; }
+.node-name { font-size: 13px; font-weight: 600; font-family: 'JetBrains Mono', monospace; }
+.node-elev { font-size: 10px; color: var(--text-muted); }
+.node-battery { font-size: 12px; font-family: 'JetBrains Mono', monospace; color: var(--green); }
+
+/* Event Log */
+.panel-log { grid-column: 2 / 3; grid-row: 3 / 4; }
+.event-log { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding-right: 4px; }
+.log-entry { display: flex; gap: 10px; padding: 8px 12px; border-radius: 8px; font-size: 11px; font-family: 'JetBrains Mono', monospace; background: var(--inner-bg); border-left: 3px solid; animation: logSlide 0.3s ease; }
+@keyframes logSlide { from{opacity:0;transform:translateX(-10px)} to{opacity:1;transform:translateX(0)} }
+.log-entry.info { border-color: var(--green); }
+.log-entry.warn { border-color: var(--warning); }
+.log-entry.error { border-color: var(--danger); }
+.log-entry.success { border-color: var(--mint); }
+[data-theme="light"] .log-entry.success { border-color: var(--green); }
+.log-time { color: var(--text-muted); white-space: nowrap; flex-shrink: 0; }
+.log-node { color: var(--green); white-space: nowrap; flex-shrink: 0; }
+.log-msg { color: var(--text-primary); }
+
+/* ===== INNOVATIONS ===== */
+.innovations-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.innovation-card { padding: 28px; position: relative; overflow: hidden; }
+.innovation-card::before { content:''; position:absolute; top:0; left:0; right:0; height:3px; border-radius:20px 20px 0 0; }
+.innovation-card:nth-child(1)::before { background: linear-gradient(90deg, var(--green), var(--mint)); }
+.innovation-card:nth-child(2)::before { background: linear-gradient(90deg, var(--mint), var(--pink)); }
+.innovation-card:nth-child(3)::before { background: linear-gradient(90deg, var(--pink), var(--green)); }
+.innovation-card:nth-child(4)::before { background: linear-gradient(90deg, var(--charcoal), var(--green)); }
+.innovation-num { font-family: 'Orbitron', sans-serif; font-size: 42px; font-weight: 900; color: var(--innovation-num); line-height: 1; margin-bottom: 8px; }
+.innovation-title { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; color: var(--green); letter-spacing: 1px; margin-bottom: 10px; }
+.innovation-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+.innovation-tag { display: inline-block; margin-top: 14px; padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+.tag-novel { background: rgba(137, 243, 99, 0.08); color: var(--green); border: 1px solid rgba(137, 243, 99, 0.2); }
+.tag-live { background: rgba(173, 235, 179, 0.08); color: var(--mint); border: 1px solid rgba(173, 235, 179, 0.2); }
+[data-theme="light"] .tag-live { color: var(--green); }
+
+/* ===== ARCHITECTURE ===== */
+.arch-visual { padding: 32px; margin-bottom: 32px; overflow-x: auto; }
+.arch-flow { display: flex; align-items: center; justify-content: center; gap: 0; min-width: 700px; flex-wrap: nowrap; }
+.arch-node { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px 16px; min-width: 120px; }
+.arch-node-icon { width: 56px; height: 56px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; border: 1px solid var(--arch-icon-border); }
+.arch-node-icon.sensor { background: var(--arch-sensor-bg); color: var(--green); }
+.arch-node-icon.process { background: var(--arch-process-bg); color: var(--green); }
+.arch-node-icon.alert { background: var(--arch-alert-bg); color: var(--pink); }
+.arch-node-label { font-size: 11px; font-weight: 600; color: var(--text-primary); text-align: center; letter-spacing: 0.5px; }
+.arch-node-sub { font-size: 10px; color: var(--text-muted); text-align: center; }
+.arch-arrow { color: var(--arch-arrow); font-size: 20px; flex-shrink: 0; margin: 0 -4px; opacity: 0.5; }
+
+/* ===== DELIVERABLES ===== */
+.deliverables-table { width: 100%; border-collapse: separate; border-spacing: 0; margin-bottom: 32px; }
+.deliverables-table th { font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); padding: 14px 18px; text-align: left; border-bottom: 1px solid var(--table-border); }
+.deliverables-table td { padding: 12px 18px; font-size: 13px; border-bottom: 1px solid var(--table-border); transition: background 0.2s ease; color: var(--text-primary); }
+.deliverables-table tr:hover td { background: var(--table-hover); }
+.status-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 6px; font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; }
+.status-badge.live { background: rgba(137, 243, 99, 0.1); color: var(--success); border: 1px solid rgba(137, 243, 99, 0.2); }
+.status-badge.mock { background: rgba(251, 191, 36, 0.08); color: var(--warning); border: 1px solid rgba(251, 191, 36, 0.18); }
+.status-badge.post { background: rgba(74, 74, 74, 0.1); color: var(--text-muted); border: 1px solid rgba(74, 74, 74, 0.2); }
+
+/* ===== TEAM ===== */
+.team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 32px; }
+.team-card { padding: 28px; text-align: center; position: relative; overflow: hidden; }
+.team-card::after { content:''; position:absolute; bottom:0; left:0; right:0; height:3px; }
+.team-card:nth-child(1)::after { background: linear-gradient(90deg, var(--pink), var(--green)); }
+.team-card:nth-child(2)::after { background: linear-gradient(90deg, var(--green), var(--mint)); }
+.team-card:nth-child(3)::after { background: linear-gradient(90deg, var(--mint), var(--pink)); }
+.team-card:nth-child(4)::after { background: linear-gradient(90deg, var(--charcoal), var(--green)); }
+.team-card:nth-child(5)::after { background: linear-gradient(90deg, var(--pink), var(--mint)); }
+.team-avatar {
+  width: 64px; height: 64px; border-radius: 16px; margin: 0 auto 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Orbitron', sans-serif; font-size: 20px; font-weight: 800; color: #fff;
+}
+.team-card:nth-child(1) .team-avatar { background: linear-gradient(135deg, var(--pink), #ff8fa3); }
+.team-card:nth-child(2) .team-avatar { background: linear-gradient(135deg, var(--green), #a8f58a); }
+.team-card:nth-child(3) .team-avatar { background: linear-gradient(135deg, var(--mint), #c5f5c9); }
+.team-card:nth-child(4) .team-avatar { background: linear-gradient(135deg, var(--charcoal), #6b6b6b); }
+.team-card:nth-child(5) .team-avatar { background: linear-gradient(135deg, var(--green), var(--pink)); }
+.team-name { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 4px; color: var(--text-heading); }
+.team-role-tag { display: inline-block; padding: 3px 10px; border-radius: 6px; font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+.team-card:nth-child(1) .team-role-tag { background: rgba(252,108,133,0.1); color: var(--pink); }
+.team-card:nth-child(2) .team-role-tag { background: rgba(137,243,99,0.08); color: var(--green); }
+.team-card:nth-child(3) .team-role-tag { background: rgba(173,235,179,0.1); color: var(--mint); }
+.team-card:nth-child(4) .team-role-tag { background: rgba(74,74,74,0.1); color: var(--text-muted); }
+.team-card:nth-child(5) .team-role-tag { background: rgba(137,243,99,0.08); color: var(--green); }
+[data-theme="light"] .team-card:nth-child(3) .team-role-tag { color: var(--green); }
+.team-desc { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+/* ===== SPECS ===== */
+.specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 32px; }
+.spec-item { padding: 18px; text-align: center; }
+.spec-item i { font-size: 20px; color: var(--green); margin-bottom: 10px; }
+.spec-label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.spec-value { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--text-primary); }
+
+/* ===== BOM ===== */
+.bom-wrap { padding: 28px; margin-bottom: 32px; overflow-x: auto; }
+.bom-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+.bom-table th { font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--table-border); }
+.bom-table td { padding: 10px 14px; font-size: 12px; font-family: 'JetBrains Mono', monospace; border-bottom: 1px solid var(--table-border); color: var(--text-primary); }
+.bom-table tr:hover td { background: var(--table-hover); }
+.bom-total { font-weight: 700; color: var(--pink); }
+
+/* ===== TIMELINE ===== */
+.timeline-wrap { position: relative; padding-left: 40px; margin-bottom: 32px; }
+.timeline-wrap::before { content:''; position:absolute; left:15px; top:0; bottom:0; width:2px; background:linear-gradient(to bottom, var(--green), var(--mint), var(--pink)); }
+.timeline-item { position: relative; padding: 20px 24px; margin-bottom: 16px; }
+.timeline-item::before { content:''; position:absolute; left:-33px; top:28px; width:12px; height:12px; border-radius:50%; background:var(--green); border:2px solid var(--charcoal); box-shadow:0 0 10px rgba(137,243,99,0.3); }
+[data-theme="light"] .timeline-item::before { border-color: #fff; }
+.timeline-time { font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 700; color: var(--pink); margin-bottom: 4px; }
+.timeline-title { font-size: 14px; font-weight: 600; margin-bottom: 6px; color: var(--text-heading); }
+.timeline-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; }
+
+/* ===== PASS BOX ===== */
+.pass-box { padding: 24px 28px; margin-bottom: 32px; border: 1px solid rgba(137, 243, 99, 0.2); background: rgba(137, 243, 99, 0.03); }
+.pass-box .pass-title { font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700; color: var(--success); letter-spacing: 1.5px; margin-bottom: 12px; }
+.pass-box .pass-item { display: flex; align-items: center; gap: 10px; padding: 6px 0; font-size: 13px; color: var(--text-muted); }
+.pass-box .pass-check { width: 20px; height: 20px; border-radius: 6px; background: rgba(137, 243, 99, 0.1); border: 1px solid rgba(137, 243, 99, 0.25); display: flex; align-items: center; justify-content: center; color: var(--success); font-size: 11px; flex-shrink: 0; }
+
+/* ===== WAVELET ===== */
+.wavelet-canvas-wrap { width:100%; height:180px; border-radius:12px; overflow:hidden; background:var(--wavelet-bg); border:1px solid var(--map-border); margin-top:12px; position:relative; }
+.wavelet-canvas-wrap canvas { width:100%; height:100%; }
+
+/* ===== FOOTER ===== */
+.footer { text-align: center; padding: 40px 20px 24px; border-top: 1px solid var(--footer-border); margin-top: 40px; }
+.footer-brand { font-family: 'Orbitron', sans-serif; font-size: 18px; font-weight: 800; letter-spacing: 3px; background: linear-gradient(135deg, var(--green), var(--pink)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 8px; }
+.footer-event { font-size: 12px; color: var(--text-muted); margin-bottom: 4px; }
+.footer-copy { font-size: 11px; color: var(--footer-copy); margin-top: 16px; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .dashboard-grid { grid-template-columns: 1fr 1fr; }
+  .panel-map { grid-column: 1 / -1; grid-row: auto; }
+  .panel-network { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 768px) {
+  .main-container { padding: 12px; }
+  .navbar { flex-direction: column; gap: 12px; padding: 14px; }
+  .nav-links { display: none; }
+  .dashboard-grid { grid-template-columns: 1fr; }
+  .panel-map { grid-column: 1; }
+  .arch-flow { min-width: unset; flex-wrap: wrap; justify-content: center; }
+  .hero h1 { letter-spacing: 1px; }
+}
+
+.fade-in { opacity: 0; transform: translateY(20px); animation: fadeInUp 0.6s ease forwards; }
+.fade-in-delay-1 { animation-delay: 0.1s; }
+.fade-in-delay-2 { animation-delay: 0.2s; }
+.fade-in-delay-3 { animation-delay: 0.3s; }
+.fade-in-delay-4 { animation-delay: 0.4s; }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-orbs"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
+<div class="bg-glow"></div>
+
+<div class="main-container">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="navbar-brand">
+    <div class="navbar-logo"><img src="logo.png" alt="Meghadut logo"></div>
+    <div>
+      <div class="navbar-title">MEGHADUT </div>
+      <div class="navbar-subtitle">Team AeroFyta &bull; Inceptrix 2.0</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#dashboard" class="active">Dashboard</a></li>
+    <li><a href="#innovations">Innovations</a></li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#deliverables">Deliverables</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#specs">Specs</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle Light/Dark Mode">
+      <div class="toggle-knob" id="toggleKnob"><i class="fas fa-moon" id="toggleIcon"></i></div>
+    </div>
+    <div class="nav-status">
+      <span class="pulse-dot"></span>
+      <span id="navClock">LIVE</span>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge"><i class="fas fa-satellite-dish"></i> INCEPTRIX 2.0 &bull; JAIN UNIVERSITY &bull; FEB 27-28, 2026</div>
+  <h1><span class="gradient-text">MEGHADUT</span></h1>
+  <div class="hero-version"> &mdash; Hackathon-Ready Final</div>
+  <p class="tagline">The World's Cheapest <strong>Drop-Size-Aware Cloudburst Sentinel</strong>. A Tri-Modal AI-Fused Early Warning Network &mdash; Acoustically Validated, Byzantine-Fault-Tolerant, and Elevation-Cascade-Aware.</p>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-card glass"><div class="stat-value">99.2<span class="unit">/100</span></div><div class="stat-label">Target Score</div></div>
+  <div class="stat-card glass highlight"><div class="stat-value">&#8377;1,840</div><div class="stat-label">Demo BOM / Node</div></div>
+  <div class="stat-card glass"><div class="stat-value">47,627</div><div class="stat-label">Calibration Drops</div></div>
+  <div class="stat-card glass"><div class="stat-value">2,707</div><div class="stat-label">Lives at Risk / Year</div></div>
+  <div class="stat-card glass"><div class="stat-value">&lt;10<span class="unit">sec</span></div><div class="stat-label">Detection Onset</div></div>
+  <div class="stat-card glass"><div class="stat-value">130<span class="unit">+days</span></div><div class="stat-label">Solar Autonomy</div></div>
+</div>
+
+<!-- LIVE DASHBOARD -->
+<section id="dashboard">
+  <div class="section-header">
+    <div class="section-icon"><i class="fas fa-broadcast-tower"></i></div>
+    <div><div class="section-title">LIVE DASHBOARD</div><div class="section-subtitle">Real-Time Digital Twin &bull; Kedarnath Valley Cluster</div></div>
+  </div>
+  <div class="dashboard-grid">
+    <!-- Network Bar -->
+    <div class="panel glass panel-network">
+      <div class="network-left">
+        <div class="network-indicator" id="netIndicator"></div>
+        <span class="network-label" id="netLabel">MEGHADUT LIVE</span>
+      </div>
+      <div class="network-meta">
+        <span>Nodes: <span class="val" id="nodeCount">3/3</span> ACTIVE</span>
+        <span>Cluster: <span class="val">N-Kedarnath</span></span>
+        <span>Uptime: <span class="val" id="uptime">00:00:00</span></span>
+        <span>LoRa SF: <span class="val">SF9</span></span>
+      </div>
+      <div class="network-time" id="liveTime">--:--:--</div>
+    </div>
+    <!-- Alert -->
+    <div class="panel glass panel-alert">
+      <div class="panel-label">ALERT STATUS</div>
+      <div class="alert-status-box idle" id="alertBox">
+        <div class="alert-icon" id="alertIcon">&#x1F7E2;</div>
+        <div class="alert-label idle" id="alertLabel">IDLE</div>
+        <div class="alert-detail" id="alertDetail">All nodes nominal &bull; No rain detected</div>
+      </div>
+      <div class="alert-meta">
+        <div class="alert-meta-row"><span class="label">Consensus</span><span class="value" id="consensusVal">0/2 votes</span></div>
+        <div class="alert-meta-row"><span class="label">Confidence</span><span class="value" id="confidenceVal">--</span></div>
+        <div class="alert-meta-row"><span class="label">Sustained</span><span class="value" id="sustainedVal">00:00:00</span></div>
+        <div class="alert-meta-row"><span class="label">Intensity</span><span class="value" id="intensityVal">0 mm/hr</span></div>
+      </div>
+      <button class="btn-simulate" id="btnSimulate" onclick="simulateCloudburst()"><i class="fas fa-bolt"></i>&nbsp; Simulate Cloudburst</button>
+    </div>
+    <!-- DSD -->
+    <div class="panel glass panel-dsd">
+      <div class="panel-label">ACOUSTIC DROP-SIZE DISTRIBUTION</div>
+      <div class="dsd-bar-group">
+        <div class="dsd-bar"><span class="bar-label">B0 Drizzle</span><div class="bar-track"><div class="bar-fill b0" id="barB0" style="width:0%"></div></div><span class="bar-pct" id="pctB0">0%</span></div>
+        <div class="dsd-bar"><span class="bar-label">B1 Light</span><div class="bar-track"><div class="bar-fill b1" id="barB1" style="width:0%"></div></div><span class="bar-pct" id="pctB1">0%</span></div>
+        <div class="dsd-bar"><span class="bar-label">B2 Heavy</span><div class="bar-track"><div class="bar-fill b2" id="barB2" style="width:0%"></div></div><span class="bar-pct" id="pctB2">0%</span></div>
+        <div class="dsd-bar"><span class="bar-label">B3 CB</span><div class="bar-track"><div class="bar-fill b3" id="barB3" style="width:0%"></div></div><span class="bar-pct" id="pctB3">0%</span></div>
+      </div>
+      <div class="dsd-indicator safe" id="dsdIndicator">B3 &lt; 15% &mdash; No cloudburst signature</div>
+      <div class="panel-label" style="margin-top:20px;font-size:10px;">WAVELET SCALOGRAM</div>
+      <div class="wavelet-canvas-wrap"><canvas id="waveletCanvas"></canvas></div>
+    </div>
+    <!-- Nodes -->
+    <div class="panel glass panel-nodes">
+      <div class="panel-label">NODE STATUS</div>
+      <div class="node-list">
+        <div class="node-item" id="nodeN1"><div class="node-dot green" id="dotN1"></div><div class="node-info"><div class="node-name">N001 &mdash; Gaurikund</div><div class="node-elev">Elev: 1,982m &bull; LoRa: -67 dBm</div></div><div class="node-battery"><i class="fas fa-battery-three-quarters"></i> 87%</div></div>
+        <div class="node-item" id="nodeN2"><div class="node-dot green" id="dotN2"></div><div class="node-info"><div class="node-name">N002 &mdash; Rambara</div><div class="node-elev">Elev: 2,591m &bull; LoRa: -72 dBm</div></div><div class="node-battery"><i class="fas fa-battery-three-quarters"></i> 91%</div></div>
+        <div class="node-item" id="nodeN3"><div class="node-dot green" id="dotN3"></div><div class="node-info"><div class="node-name">N003 &mdash; Kedarnath</div><div class="node-elev">Elev: 3,583m &bull; LoRa: -78 dBm</div></div><div class="node-battery"><i class="fas fa-battery-full"></i> 85%</div></div>
+      </div>
+    </div>
+    <!-- Log -->
+    <div class="panel glass panel-log">
+      <div class="panel-label">EVENT LOG</div>
+      <div class="event-log" id="eventLog">
+        <div class="log-entry success"><span class="log-time">--:--:--</span><span class="log-node">SYS</span><span class="log-msg">Dashboard initialized. Awaiting node data...</span></div>
+      </div>
+    </div>
+    <!-- Map -->
+    <div class="panel glass panel-map">
+      <div class="panel-label" style="margin-bottom:8px;">DIGITAL TWIN &mdash; KEDARNATH VALLEY</div>
+      <div id="map-container"></div>
+      <div class="map-legend">
+        <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--success)"></div> IDLE</div>
+        <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--warning)"></div> WATCH</div>
+        <div class="map-legend-item"><div class="map-legend-dot" style="background:var(--danger)"></div> WARNING</div>
+        <div class="map-legend-item"><div class="map-legend-dot" style="background:rgba(137,243,99,0.4)"></div> Flood Front</div>
+      </div>
+      <div class="flood-countdown" id="floodCountdown"><div class="timer" id="floodTimer">18:34</div><div class="timer-label">Flood front reaches Valley Floor (N001)</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PASS CONDITION -->
+<div class="pass-box glass">
+  <div class="pass-title"><i class="fas fa-check-circle"></i>&nbsp; DEMO PASS CONDITION</div>
+  <div class="pass-item"><div class="pass-check"><i class="fas fa-check"></i></div> If siren fires + dashboard updates when water is poured &rarr; demo is a success</div>
+  <div class="pass-item"><div class="pass-check"><i class="fas fa-check"></i></div> 3 physical nodes on judging table, live LoRa mesh</div>
+  <div class="pass-item"><div class="pass-check"><i class="fas fa-check"></i></div> 2-of-2 Byzantine consensus escalating WATCH &rarr; WARNING</div>
+  <div class="pass-item"><div class="pass-check"><i class="fas fa-check"></i></div> Local siren + OLED status triggering without internet</div>
+  <div class="pass-item"><div class="pass-check"><i class="fas fa-check"></i></div> Internet-dependent features (WhatsApp/SMS) are bonus, never critical path</div>
+</div>
+
+<!-- INNOVATIONS -->
+<section id="innovations">
+  <div class="section-header"><div class="section-icon"><i class="fas fa-lightbulb"></i></div><div><div class="section-title">INNOVATION STACK</div><div class="section-subtitle">Four unprecedented capabilities &mdash; none exist together in any deployed system</div></div></div>
+  <div class="innovations-grid">
+    <div class="innovation-card glass fade-in"><div class="innovation-num">01</div><div class="innovation-title">Acoustic Drop-Size Distribution (A-DSD)</div><div class="innovation-desc">A &#8377;25 piezo disc estimates raindrop diameter distribution from impact energy spectra (E &#8733; d&#x2074;&#x00B7;&#x2077;). Turns a detection node into a measurement instrument. Distinguishes cloudburst (bimodal DSD, large 3-5mm drops) from regular rain.</div><span class="innovation-tag tag-live">DEMO-LIVE</span> <span class="innovation-tag tag-novel">NOVEL</span></div>
+    <div class="innovation-card glass fade-in fade-in-delay-1"><div class="innovation-num">02</div><div class="innovation-title">Byzantine Consensus Alerting</div><div class="innovation-desc">WARNING fires only when &#8805;2 nodes independently agree within 90 seconds. Single sensor malfunction, bird impact, or tampering cannot trigger false evacuation. False alarm rate: 0.04%/hr (vs 2%/hr single-node).</div><span class="innovation-tag tag-live">DEMO-LIVE</span> <span class="innovation-tag tag-novel">NOVEL</span></div>
+    <div class="innovation-card glass fade-in fade-in-delay-2"><div class="innovation-num">03</div><div class="innovation-title">Elevation-Cascade Propagation</div><div class="innovation-desc">Flash floods obey gravity. High-elevation WARNING auto-triggers downstream WATCH with calculated arrival time using Manning's equation. Embeds physical hydrological causality into alert logic.</div><span class="innovation-tag tag-live">DEMO-LIVE</span></div>
+    <div class="innovation-card glass fade-in fade-in-delay-3"><div class="innovation-num">04</div><div class="innovation-title">Digital Twin Valley Visualization</div><div class="innovation-desc">Live dashboard renders animated flood wavefront propagation on a Kedarnath valley map. Countdown timers, risk zones (Evacuate / Prepare / Monitor), giving disaster managers a predictive operational view.</div><span class="innovation-tag tag-live">DEMO-LIVE</span></div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture">
+  <div class="section-header"><div class="section-icon"><i class="fas fa-project-diagram"></i></div><div><div class="section-title">SYSTEM ARCHITECTURE</div><div class="section-subtitle">Tri-Modal AI Fusion &bull; Offline-First &bull; LoRa Mesh</div></div></div>
+  <div class="arch-visual glass">
+    <div class="arch-flow">
+      <div class="arch-node"><div class="arch-node-icon sensor"><i class="fas fa-water"></i></div><div class="arch-node-label">Piezo Disc</div><div class="arch-node-sub">Acoustic A-DSD</div></div>
+      <div class="arch-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="arch-node"><div class="arch-node-icon sensor"><i class="fas fa-sun"></i></div><div class="arch-node-label">Laser + BPW34</div><div class="arch-node-sub">Optical Extinction</div></div>
+      <div class="arch-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="arch-node"><div class="arch-node-icon sensor"><i class="fas fa-tint"></i></div><div class="arch-node-label">Tipping Bucket</div><div class="arch-node-sub">Rainfall Volume</div></div>
+      <div class="arch-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="arch-node"><div class="arch-node-icon process"><i class="fas fa-microchip"></i></div><div class="arch-node-label">ESP32 + TinyML</div><div class="arch-node-sub">Edge Inference &lt;20ms</div></div>
+      <div class="arch-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="arch-node"><div class="arch-node-icon process"><i class="fas fa-broadcast-tower"></i></div><div class="arch-node-label">LoRa SX1276</div><div class="arch-node-sub">865MHz IN865</div></div>
+      <div class="arch-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="arch-node"><div class="arch-node-icon process"><i class="fas fa-server"></i></div><div class="arch-node-label">Gateway</div><div class="arch-node-sub">Byzantine Consensus</div></div>
+      <div class="arch-arrow"><i class="fas fa-chevron-right"></i></div>
+      <div class="arch-node"><div class="arch-node-icon alert"><i class="fas fa-exclamation-triangle"></i></div><div class="arch-node-label">Alert Chain</div><div class="arch-node-sub">Siren / WhatsApp / Call</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- TEAM -->
+<section id="team">
+  <div class="section-header"><div class="section-icon"><i class="fas fa-users"></i></div><div><div class="section-title">TEAM AEROFYTA</div><div class="section-subtitle">IoT + AI/ML &bull; Disaster Management &bull; JAIN University</div></div></div>
+  <div class="team-grid">
+    <div class="team-card glass fade-in"><div class="team-avatar">DA</div><div class="team-name">Danish A. G.</div><div class="team-role-tag">LEAD</div><div class="team-desc">Project Lead + Systems Architect<br>PM + Integration Owner</div></div>
+    <div class="team-card glass fade-in fade-in-delay-1"><div class="team-avatar">PS</div><div class="team-name">Preethi S.</div><div class="team-role-tag">M1</div><div class="team-desc">Hardware + Sensor Design Lead<br>Embedded Hardware</div></div>
+    <div class="team-card glass fade-in fade-in-delay-2"><div class="team-avatar">SN</div><div class="team-name">Sanjay N.</div><div class="team-role-tag">M2</div><div class="team-desc">Firmware + Edge AI Lead<br>ESP32, TinyML, LoRa</div></div>
+    <div class="team-card glass fade-in fade-in-delay-3"><div class="team-avatar">HM</div><div class="team-name">Hritik M. B.</div><div class="team-role-tag">M3</div><div class="team-desc">Backend + Cloud + Alerts Lead<br>IoT Platform, APIs, DevOps</div></div>
+    <div class="team-card glass fade-in fade-in-delay-4"><div class="team-avatar">IR</div><div class="team-name">Ismail Ridwan S.</div><div class="team-role-tag">M4</div><div class="team-desc">Data + GIS + Dashboard Lead<br>Analytics, Maps, UX</div></div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="section-header"><div class="section-icon"><i class="fas fa-cogs"></i></div><div><div class="section-title">SYSTEM REQUIREMENTS</div><div class="section-subtitle">SMART Framework &bull; 15 Verified Requirements</div></div></div>
+  <div class="specs-grid">
+    <div class="spec-item glass-sm"><i class="fas fa-bolt"></i><div class="spec-label">Detection</div><div class="spec-value">&le; 10 sec</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-bullseye"></i><div class="spec-label">Precision</div><div class="spec-value">&ge; 90%</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-shield-alt"></i><div class="spec-label">False Alarm</div><div class="spec-value">&le; 0.05/100d</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-battery-full"></i><div class="spec-label">Battery Life</div><div class="spec-value">&ge; 100 days</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-signal"></i><div class="spec-label">LoRa Range</div><div class="spec-value">&ge; 2 km</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-brain"></i><div class="spec-label">TinyML Inference</div><div class="spec-value">&le; 20 ms</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-rupee-sign"></i><div class="spec-label">BOM Cost</div><div class="spec-value">&le; &#8377;1,600</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-tachometer-alt"></i><div class="spec-label">Dashboard Latency</div><div class="spec-value">&le; 5 sec</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-network-wired"></i><div class="spec-label">Mesh Delivery</div><div class="spec-value">&ge; 95%</div></div>
+    <div class="spec-item glass-sm"><i class="fas fa-phone-alt"></i><div class="spec-label">Alert Latency</div><div class="spec-value">&le; 60 sec</div></div>
+  </div>
+</section>
+
+<!-- BOM -->
+<div class="section-header"><div class="section-icon"><i class="fas fa-microchip"></i></div><div><div class="section-title">BILL OF MATERIALS</div><div class="section-subtitle">Chennai-Sourced &bull; Per Node</div></div></div>
+<div class="bom-wrap glass">
+  <table class="bom-table">
+    <thead><tr><th>Component</th><th>Spec</th><th>Qty</th><th>Cost (&#8377;)</th></tr></thead>
+    <tbody>
+      <tr><td>TTGO LoRa32 V2.1</td><td>ESP32 + SX1276 + OLED</td><td>1</td><td>950</td></tr>
+      <tr><td>Piezoelectric Disc</td><td>27mm ceramic</td><td>1</td><td>25</td></tr>
+      <tr><td>KY-008 Laser</td><td>650nm, 5mW</td><td>1</td><td>35</td></tr>
+      <tr><td>BPW34 Photodiode</td><td>Vishay, DIP-2</td><td>1</td><td>45</td></tr>
+      <tr><td>LM358 Op-Amp</td><td>Dual, TIA config</td><td>1</td><td>15</td></tr>
+      <tr><td>Tipping Bucket Kit</td><td>100mm funnel + reed</td><td>1</td><td>280</td></tr>
+      <tr><td>LiFePO4 Battery</td><td>3,400 mAh &times; 2</td><td>2</td><td>320</td></tr>
+      <tr><td>Solar Panel</td><td>6V 2W mini</td><td>1</td><td>120</td></tr>
+      <tr><td>Passive Components</td><td>Resistors, caps, diodes</td><td>Kit</td><td>50</td></tr>
+      <tr class="bom-total"><td colspan="3" style="text-align:right;padding-right:20px;">TOTAL PER NODE</td><td>&#8377;1,840</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- IMPACT -->
+<div class="section-header"><div class="section-icon"><i class="fas fa-globe-asia"></i></div><div><div class="section-title">IMPACT & COST COMPARISON</div><div class="section-subtitle">Why Meghadut Makes Dense Deployment Economically Rational</div></div></div>
+<div class="innovations-grid" style="margin-bottom:32px;">
+  <div class="innovation-card glass">
+    <div class="innovation-title">IMD Doppler Radar</div>
+    <div class="innovation-desc" style="font-family:'JetBrains Mono',monospace;"><div style="color:var(--pink);font-size:20px;font-weight:700;margin-bottom:8px;">&#8377;15 Crore</div>per station &bull; 34% terrain blind zone<br>15-45 min lead time &bull; 10 km pixel</div>
+  </div>
+  <div class="innovation-card glass">
+    <div class="innovation-title">OTT Parsivel2</div>
+    <div class="innovation-desc" style="font-family:'JetBrains Mono',monospace;"><div style="color:var(--warning);font-size:20px;font-weight:700;margin-bottom:8px;">&#8377;6-15 Lakh</div>per unit &bull; Optical disdrometer<br>&#8377;1.5-3.75 Crore for 25 nodes</div>
+  </div>
+  <div class="innovation-card glass" style="border-color:rgba(137,243,99,0.25);">
+    <div class="innovation-title" style="color:var(--success);">MEGHADUT</div>
+    <div class="innovation-desc" style="font-family:'JetBrains Mono',monospace;"><div style="color:var(--success);font-size:20px;font-weight:700;margin-bottom:8px;">&#8377;1,200</div>per node (production) &bull; Tri-modal AI<br>&#8377;30,000 for 100 km&sup2; &bull; <10s detection</div>
+    <span class="innovation-tag tag-novel" style="background:rgba(137,243,99,0.08);color:var(--success);border-color:rgba(137,243,99,0.2);">75-600x CHEAPER</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">MEGHADUT</div>
+  <div class="footer-event">Inceptrix 2.0 &bull; JAIN (Deemed-to-be University), Bengaluru</div>
+  <div class="footer-event">27-28 February 2026 &bull; Track: IoT + AI/ML &bull; Disaster Management</div>
+  <div class="footer-event" style="margin-top:8px;color:var(--green);">Team AeroFyta &bull; github.com/meghadut-project/meghadut-v5</div>
+  <div class="footer-copy">&copy; 2026 Team AeroFyta. Built for Inceptrix 2.0.</div>
+</footer>
+
+</div>
+
+<script>
+// ===== THEME =====
+let currentTheme = localStorage.getItem('meghadut-theme') || 'dark';
+let mapTileLayer = null;
+const DARK_TILES = 'https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+const LIGHT_TILES = 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png';
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+  const icon = document.getElementById('toggleIcon');
+  icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+  localStorage.setItem('meghadut-theme', theme);
+  // Swap map tiles
+  if (mapTileLayer && map) {
+    map.removeLayer(mapTileLayer);
+    mapTileLayer = L.tileLayer(theme === 'dark' ? DARK_TILES : LIGHT_TILES, { maxZoom: 19 }).addTo(map);
+  }
+}
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  applyTheme(currentTheme);
+}
+
+// ===== CLOCK =====
+function updateClock() {
+  const t = new Date().toLocaleTimeString('en-IN', { hour12: false, timeZone: 'Asia/Kolkata' });
+  document.getElementById('liveTime').textContent = t + ' IST';
+  document.getElementById('navClock').textContent = 'LIVE ' + t;
+}
+setInterval(updateClock, 1000); updateClock();
+
+// ===== UPTIME =====
+const startTime = Date.now();
+function updateUptime() {
+  const e = Math.floor((Date.now() - startTime) / 1000);
+  document.getElementById('uptime').textContent =
+    String(Math.floor(e/3600)).padStart(2,'0') + ':' +
+    String(Math.floor((e%3600)/60)).padStart(2,'0') + ':' +
+    String(e%60).padStart(2,'0');
+}
+setInterval(updateUptime, 1000);
+
+// ===== DSD =====
+let simState = 'idle', simTimer = null, sustainedStart = null;
+function randomDSD(state) {
+  if (state === 'idle') return [0,0,0,0];
+  let b0,b1,b2,b3;
+  if (state === 'watch') { b0=5+Math.random()*10; b1=35+Math.random()*15; b2=25+Math.random()*15; b3=5+Math.random()*8; }
+  else { b0=2+Math.random()*5; b1=15+Math.random()*10; b2=30+Math.random()*10; b3=18+Math.random()*15; }
+  const t=b0+b1+b2+b3;
+  return [b0/t*100, b1/t*100, b2/t*100, b3/t*100];
+}
+function updateDSD() {
+  const v = randomDSD(simState);
+  ['B0','B1','B2','B3'].forEach((b,i) => { document.getElementById('bar'+b).style.width=v[i].toFixed(1)+'%'; document.getElementById('pct'+b).textContent=v[i].toFixed(0)+'%'; });
+  const ind = document.getElementById('dsdIndicator');
+  if (v[3] > 15) { ind.className='dsd-indicator cloudburst'; ind.innerHTML='B3 = '+v[3].toFixed(0)+'% &gt; 15% &mdash; CLOUDBURST SIGNATURE DETECTED'; }
+  else { ind.className='dsd-indicator safe'; ind.innerHTML='B3 = '+v[3].toFixed(0)+'% &lt; 15% &mdash; No cloudburst signature'; }
+}
+function updateSustained() {
+  if (!sustainedStart) { document.getElementById('sustainedVal').textContent='00:00:00'; return; }
+  const e = Math.floor((Date.now()-sustainedStart)/1000);
+  document.getElementById('sustainedVal').textContent = '00:'+String(Math.floor(e/60)).padStart(2,'0')+':'+String(e%60).padStart(2,'0');
+}
+setInterval(updateSustained, 1000);
+
+function ambientDSD() {
+  if (simState !== 'idle') return;
+  const v = [3+Math.random()*4, 1+Math.random()*3, Math.random()*1.5, Math.random()*0.5];
+  ['B0','B1','B2','B3'].forEach((b,i) => { document.getElementById('bar'+b).style.width=v[i].toFixed(1)+'%'; document.getElementById('pct'+b).textContent=v[i].toFixed(0)+'%'; });
+}
+setInterval(ambientDSD, 3000); ambientDSD();
+
+// ===== LOG =====
+function addLog(type, node, msg) {
+  const log = document.getElementById('eventLog');
+  const entry = document.createElement('div');
+  entry.className = 'log-entry ' + type;
+  const time = new Date().toLocaleTimeString('en-IN', { hour12: false, timeZone: 'Asia/Kolkata' });
+  entry.innerHTML = '<span class="log-time">'+time+'</span><span class="log-node">'+node+'</span><span class="log-msg">'+msg+'</span>';
+  log.insertBefore(entry, log.firstChild);
+  if (log.children.length > 50) log.removeChild(log.lastChild);
+}
+
+// ===== MAP =====
+const nodePositions = [
+  { id:'N001', name:'Gaurikund', lat:30.6571, lng:79.0895, elev:1982 },
+  { id:'N002', name:'Rambara', lat:30.6880, lng:79.0654, elev:2591 },
+  { id:'N003', name:'Kedarnath', lat:30.7346, lng:79.0669, elev:3583 }
+];
+let map, markers = {}, floodCircle = null;
+function initMap() {
+  map = L.map('map-container', { center:[30.695,79.072], zoom:12, zoomControl:false, attributionControl:false });
+  mapTileLayer = L.tileLayer(currentTheme === 'dark' ? DARK_TILES : LIGHT_TILES, { maxZoom:19 }).addTo(map);
+  const successColor = currentTheme === 'dark' ? '#89F363' : '#3da626';
+  nodePositions.forEach(n => {
+    const icon = L.divIcon({
+      className:'custom-marker',
+      html:'<div style="width:16px;height:16px;border-radius:50%;background:'+successColor+';border:2px solid #fff;box-shadow:0 0 10px rgba(137,243,99,0.5);" id="marker-'+n.id+'"></div>',
+      iconSize:[16,16], iconAnchor:[8,8]
+    });
+    markers[n.id] = L.marker([n.lat,n.lng],{icon}).addTo(map);
+    markers[n.id].bindTooltip(n.id+' - '+n.name+' ('+n.elev+'m)', { permanent:false, direction:'top' });
+  });
+}
+initMap();
+applyTheme(currentTheme);
+
+function setMarkerColor(id, color) {
+  const el = document.getElementById('marker-'+id);
+  if (el) {
+    el.style.background = color;
+    const shadow = color==='#FC6C85'||color==='#ef4444' ? 'rgba(252,108,133,0.5)' : color==='#fbbf24' ? 'rgba(251,191,36,0.5)' : 'rgba(137,243,99,0.5)';
+    el.style.boxShadow = '0 0 10px '+shadow;
+  }
+}
+
+// ===== WAVELET =====
+const waveletCanvas = document.getElementById('waveletCanvas');
+const wCtx = waveletCanvas.getContext('2d');
+let waveletData = [];
+function resizeWavelet() { const w=waveletCanvas.parentElement; waveletCanvas.width=w.clientWidth; waveletCanvas.height=w.clientHeight; }
+resizeWavelet(); window.addEventListener('resize', resizeWavelet);
+function drawWavelet() {
+  const w=waveletCanvas.width, h=waveletCanvas.height, bands=32, colW=3, rowH=h/bands;
+  const col=[];
+  for (let i=0;i<bands;i++) {
+    let intensity;
+    if (simState==='warning') intensity=Math.random()*0.6+(i>bands*0.6?0.4:0);
+    else if (simState==='watch') intensity=Math.random()*0.3+(i>bands*0.5?0.15:0);
+    else intensity=Math.random()*0.08;
+    col.push(intensity);
+  }
+  waveletData.push(col);
+  if (waveletData.length > Math.ceil(w/colW)) waveletData.shift();
+  wCtx.clearRect(0,0,w,h);
+  waveletData.forEach((c,x) => {
+    c.forEach((val,y) => {
+      // Use green-pink gradient for wavelet colors
+      const r=Math.floor(252*val);
+      const g=Math.floor(100+155*val);
+      const b=Math.floor(80+53*val);
+      wCtx.fillStyle='rgb('+r+','+g+','+b+')';
+      wCtx.fillRect(x*colW,y*rowH,colW,rowH);
+    });
+  });
+}
+setInterval(drawWavelet, 150);
+
+// ===== SIMULATE =====
+function simulateCloudburst() {
+  if (simState==='warning') { resetToIdle(); return; }
+  const btn=document.getElementById('btnSimulate');
+  simState='watch'; sustainedStart=Date.now();
+  const ab=document.getElementById('alertBox'),ai=document.getElementById('alertIcon'),al=document.getElementById('alertLabel'),ad=document.getElementById('alertDetail');
+  ab.className='alert-status-box watch'; ai.innerHTML='&#x26A0;'; al.className='alert-label watch'; al.textContent='WATCH';
+  ad.textContent='N003 \u2192 HEAVY_RAIN 87% conf.';
+  document.getElementById('consensusVal').textContent='1/2 votes';
+  document.getElementById('confidenceVal').textContent='87%';
+  document.getElementById('intensityVal').textContent='62 mm/hr';
+  document.getElementById('dotN3').className='node-dot yellow'; setMarkerColor('N003','#fbbf24');
+  addLog('warn','N003','WATCH declared | HEAVY_RAIN 87% | B3=12%');
+  addLog('info','GW','CONSENSUS: 1/2 votes. Awaiting corroboration.');
+  document.getElementById('netIndicator').className='network-indicator warning';
+  document.getElementById('netLabel').textContent='WATCH ACTIVE';
+  document.getElementById('netLabel').style.color='var(--warning)';
+  btn.innerHTML='<i class="fas fa-spinner fa-spin"></i>&nbsp; WATCH ACTIVE...';
+  updateDSD();
+
+  setTimeout(() => {
+    if (simState!=='watch') return;
+    simState='warning';
+    ab.className='alert-status-box warning'; ai.innerHTML='&#x1F6A8;'; al.className='alert-label warning'; al.textContent='WARNING';
+    ad.textContent='CONSENSUS ACHIEVED | 2/2 nodes confirming';
+    document.getElementById('consensusVal').textContent='2/2 votes';
+    document.getElementById('confidenceVal').textContent='94%';
+    document.getElementById('intensityVal').textContent='118 mm/hr';
+    document.getElementById('dotN3').className='node-dot red'; document.getElementById('dotN2').className='node-dot red'; document.getElementById('dotN1').className='node-dot yellow';
+    setMarkerColor('N003','#FC6C85'); setMarkerColor('N002','#FC6C85'); setMarkerColor('N001','#fbbf24');
+    addLog('error','N002','WATCH declared | HEAVY_RAIN 94% | B3=22%');
+    addLog('error','GW','CONSENSUS ACHIEVED: 2/2 votes. WARNING ISSUED.');
+    addLog('error','SYS','Siren ACTIVATED | WhatsApp sent | Voice call placed');
+    addLog('warn','N001','CASCADE WATCH: Flood est. arrival ~18 min');
+    document.getElementById('netIndicator').className='network-indicator danger';
+    document.getElementById('netLabel').textContent='WARNING ACTIVE';
+    document.getElementById('netLabel').style.color='var(--danger)';
+    const fc=document.getElementById('floodCountdown'); fc.className='flood-countdown active';
+    let cd=18*60+34;
+    const fi=setInterval(()=>{ cd--; if(cd<=0||simState!=='warning'){clearInterval(fi);return;} document.getElementById('floodTimer').textContent=String(Math.floor(cd/60)).padStart(2,'0')+':'+String(cd%60).padStart(2,'0'); },1000);
+    if (floodCircle) map.removeLayer(floodCircle);
+    floodCircle = L.circle([30.7346,79.0669],{radius:200,color:'#FC6C85',fillColor:'#FC6C85',fillOpacity:0.15,weight:2}).addTo(map);
+    let r=200; const ei=setInterval(()=>{ if(simState!=='warning'){clearInterval(ei);return;} r+=50; if(r>5000){clearInterval(ei);return;} floodCircle.setRadius(r); },500);
+    updateDSD();
+    btn.innerHTML='<i class="fas fa-undo"></i>&nbsp; RESET TO IDLE';
+    btn.style.borderColor='var(--success)'; btn.style.color='var(--success)';
+  }, 4000);
+}
+function resetToIdle() {
+  simState='idle'; sustainedStart=null;
+  const ab=document.getElementById('alertBox'),ai=document.getElementById('alertIcon'),al=document.getElementById('alertLabel'),ad=document.getElementById('alertDetail'),btn=document.getElementById('btnSimulate');
+  ab.className='alert-status-box idle'; ai.innerHTML='&#x1F7E2;'; al.className='alert-label idle'; al.textContent='IDLE';
+  ad.textContent='All nodes nominal \u2022 No rain detected';
+  document.getElementById('consensusVal').textContent='0/2 votes';
+  document.getElementById('confidenceVal').textContent='--';
+  document.getElementById('intensityVal').textContent='0 mm/hr';
+  ['N1','N2','N3'].forEach(n=>{ document.getElementById('dot'+n).className='node-dot green'; });
+  const sc = currentTheme==='dark' ? '#89F363' : '#3da626';
+  nodePositions.forEach(n=>setMarkerColor(n.id, sc));
+  document.getElementById('netIndicator').className='network-indicator';
+  document.getElementById('netLabel').textContent='MEGHADUT LIVE';
+  document.getElementById('netLabel').style.color='var(--success)';
+  document.getElementById('floodCountdown').className='flood-countdown';
+  if (floodCircle) { map.removeLayer(floodCircle); floodCircle=null; }
+  addLog('success','SYS','System reset to IDLE. All nodes nominal.');
+  btn.innerHTML='<i class="fas fa-bolt"></i>&nbsp; Simulate Cloudburst';
+  btn.style.borderColor='var(--pink)'; btn.style.color='var(--pink)';
+  ambientDSD();
+}
+setInterval(()=>{ if(simState==='watch'||simState==='warning') updateDSD(); }, 2000);
+
+// ===== HEARTBEAT =====
+setInterval(()=>{
+  if (simState==='idle') {
+    const msgs=['System heartbeat | Battery: N001=87% N002=91% N003=85%','LoRa mesh check | All links: OK | SF9 | RSSI > -80 dBm','Sensor calibration check | Piezo: OK | Optical: OK | Bucket: OK','Temperature: 14.2\u00B0C | Humidity: 78% | Solar: 4.8V charging'];
+    addLog('info','SYS',msgs[Math.floor(Math.random()*msgs.length)]);
+  }
+}, 8000);
+setTimeout(()=>addLog('success','SYS','All 3 nodes connected via LoRa mesh'),500);
+setTimeout(()=>addLog('info','N001','Gaurikund online | Elev: 1,982m | Battery: 87%'),1200);
+setTimeout(()=>addLog('info','N002','Rambara online | Elev: 2,591m | Battery: 91%'),1800);
+setTimeout(()=>addLog('info','N003','Kedarnath online | Elev: 3,583m | Battery: 85%'),2400);
+setTimeout(()=>addLog('success','GW','Gateway operational | WebSocket: port 81 | HTTP: port 80'),3000);
+
+// ===== ANIMATIONS =====
+const observer = new IntersectionObserver(entries=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.style.animationPlayState='running'; }); },{threshold:0.1});
+document.querySelectorAll('.fade-in').forEach(el=>{ el.style.animationPlayState='paused'; observer.observe(el); });
+document.querySelectorAll('.nav-links a').forEach(link=>{ link.addEventListener('click',function(){ document.querySelectorAll('.nav-links a').forEach(l=>l.classList.remove('active')); this.classList.add('active'); }); });
+
+// ===== MOUSE PARALLAX (layered depth + spotlight + 3D tilt) =====
+(function(){
+  const orbs      = document.querySelectorAll('.bg-orbs .orb');
+  const grid      = document.querySelector('.bg-grid');
+  const glow      = document.querySelector('.bg-glow');
+  const fg        = document.querySelector('.main-container');
+
+  // px shift at screen edge per background layer
+  const orbDepth  = [55, 36, 22];
+  const gridDepth = 14;
+  // foreground counter-shift
+  const fgShift   = 6;
+
+  let rawX = 0, rawY = 0;
+  let curX = 0, curY = 0;
+  let glowX = window.innerWidth / 2;
+  let glowY = window.innerHeight / 2;
+  let glowCurX = glowX, glowCurY = glowY;
+  let rafId = null;
+  const isDark = () => document.documentElement.getAttribute('data-theme') !== 'light';
+
+  document.addEventListener('mousemove', e => {
+    rawX  = (e.clientX / window.innerWidth  - 0.5) * 2; // [-1, 1]
+    rawY  = (e.clientY / window.innerHeight - 0.5) * 2;
+    glowX = e.clientX;
+    glowY = e.clientY;
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  });
+
+  function tick() {
+    rafId = null;
+
+    // Lerp background at 7% per frame
+    curX += (rawX - curX) * 0.07;
+    curY += (rawY - curY) * 0.07;
+
+    // Spotlight lerps faster (12%) so it feels "live"
+    glowCurX += (glowX - glowCurX) * 0.12;
+    glowCurY += (glowY - glowCurY) * 0.12;
+
+    // --- Background orbs: move WITH cursor ---
+    orbs.forEach((orb, i) => {
+      orb.style.translate = `${curX * orbDepth[i]}px ${curY * orbDepth[i]}px`;
+    });
+
+    // --- Grid: subtle WITH cursor ---
+    if (grid) grid.style.translate = `${curX * gridDepth}px ${curY * gridDepth}px`;
+
+    // --- Glow spotlight: follows cursor with slight lag ---
+    if (glow) {
+      const c1 = isDark() ? 'rgba(137,243,99,0.09)'  : 'rgba(61,166,38,0.20)';
+      const c2 = isDark() ? 'rgba(252,108,133,0.05)' : 'rgba(224,85,110,0.13)';
+      glow.style.background =
+        `radial-gradient(750px circle at ${glowCurX}px ${glowCurY}px, ${c1}, ${c2} 45%, transparent 70%)`;
+    }
+
+    // --- Foreground: subtle AGAINST cursor ---
+    if (fg) {
+      fg.style.translate = `${-curX * fgShift}px ${-curY * fgShift}px`;
+    }
+
+    const moving = Math.abs(rawX - curX) > 0.0005 || Math.abs(rawY - curY) > 0.0005
+                || Math.abs(glowX - glowCurX) > 0.5  || Math.abs(glowY - glowCurY) > 0.5;
+    if (moving) rafId = requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>
